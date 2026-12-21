@@ -1,0 +1,48 @@
+{#
+| Variable                  | Type    | Description                                                  |
+|---------------------------|---------|--------------------------------------------------------------|
+| component.image           | ?string | Optional background photo (dark images look best)            |
+| component.eyebrow         | ?string | Small line above the title (multilanguage)                   |
+| component.title           | ?string | Main headline (multilanguage)                                |
+| component.subtitle        | ?string | Supporting line (multilanguage)                              |
+| component.button_text     | ?string | Primary button label (multilanguage)                         |
+| component.button_url      | ?string | Primary button link                                          |
+| component.secondary_text  | ?string | Secondary button label (multilanguage)                       |
+| component.secondary_url   | ?string | Secondary button link                                        |
+| position                  | int     | Sorting number start from zero                               |
+Empty text fields fall back to the theme's Arabic/English defaults, so the hero
+always reads correctly in the visitor's language.
+#}
+<section component-id="{{ componentId }}" data-testid="store-home-oud-hero" class="s-block oud-hero{{ component.image ? ' oud-hero--photo' : '' }}">
+    {% if component.image %}
+        <div class="oud-hero__photo" style="background-image: url('{{ component.image }}');" aria-hidden="true"></div>
+    {% endif %}
+    <div class="oud-hero__smoke" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+    </div>
+    <div class="oud-hero__glow" aria-hidden="true"></div>
+
+    <div class="container oud-hero__inner">
+        <p class="oud-hero__eyebrow oud-rise" style="--oud-delay: .1s">
+            {{ component.eyebrow ?: trans('blocks.oud.hero_eyebrow') }}
+        </p>
+        <h2 class="oud-hero__title oud-rise" style="--oud-delay: .25s">
+            <span class="oud-shimmer">{{ component.title ?: trans('blocks.oud.hero_title') }}</span>
+        </h2>
+        <p class="oud-hero__subtitle oud-rise" style="--oud-delay: .45s">
+            {{ component.subtitle ?: trans('blocks.oud.hero_subtitle') }}
+        </p>
+        <div class="oud-hero__actions oud-rise" style="--oud-delay: .65s">
+            <a class="oud-btn oud-btn--gold" href="{{ component.button_url ?: link('/') }}">
+                {{ component.button_text ?: trans('blocks.oud.hero_cta') }}
+            </a>
+            {% if component.secondary_url or not component.button_url %}
+                <a class="oud-btn oud-btn--ghost" href="{{ component.secondary_url ?: link('/') }}">
+                    {{ component.secondary_text ?: trans('blocks.oud.hero_cta_secondary') }}
+                </a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="oud-hero__scroll" aria-hidden="true"><span></span></div>
+</section>

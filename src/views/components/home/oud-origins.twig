@@ -1,0 +1,46 @@
+{#
+| Variable                   | Type     | Description                                             |
+|----------------------------|----------|---------------------------------------------------------|
+| component.title            | ?string  | Section title (multilanguage)                           |
+| component.subtitle         | ?string  | Short intro (multilanguage)                             |
+| component.items            | object[] | Up to 4 origins                                         |
+| component.items[].image    | ?string  | Origin photo                                            |
+| component.items[].region   | ?string  | Region, e.g. "Cambodia" (multilanguage)                 |
+| component.items[].title    | ?string  | Card title (multilanguage)                              |
+| component.items[].text     | ?string  | Tasting / story text (multilanguage)                    |
+| component.items[].url      | ?string  | Link to the category or guide                           |
+| position                   | int      | Sorting number start from zero                          |
+With no items set, three default origins are shown in the visitor's language.
+#}
+{% set defaults = [
+    {region: trans('blocks.oud.origin_1_region'), title: trans('blocks.oud.origin_1_title'), text: trans('blocks.oud.origin_1_text'), url: '', image: ''},
+    {region: trans('blocks.oud.origin_2_region'), title: trans('blocks.oud.origin_2_title'), text: trans('blocks.oud.origin_2_text'), url: '', image: ''},
+    {region: trans('blocks.oud.origin_3_region'), title: trans('blocks.oud.origin_3_title'), text: trans('blocks.oud.origin_3_text'), url: '', image: ''}
+] %}
+{% set items = component.items|length ? component.items : defaults %}
+
+<section component-id="{{ componentId }}" data-testid="store-home-oud-origins" class="s-block oud-origins">
+    <div class="container">
+        <div class="oud-origins__head">
+            <div class="s-block__title"><h2>{{ component.title ?: trans('blocks.oud.origins_title') }}</h2></div>
+            <p class="oud-origins__intro">{{ component.subtitle ?: trans('blocks.oud.origins_subtitle') }}</p>
+        </div>
+        <div class="oud-origins__grid">
+            {% for item in items %}
+                {% set tag = item.url ? 'a' : 'div' %}
+                <{{ tag }} {{ item.url ? 'href="' ~ item.url ~ '"' : '' }} class="oud-origin oud-reveal" style="--oud-delay: {{ loop.index0 * 0.15 }}s">
+                    <div class="oud-origin__media{{ item.image ? '' : ' oud-origin__media--art' }}"
+                         {% if item.image %}style="background-image: url('{{ item.image }}');"{% endif %}>
+                        <span class="oud-origin__num">{{ '%02d'|format(loop.index) }}</span>
+                    </div>
+                    <div class="oud-origin__body">
+                        <span class="oud-origin__region">{{ item.region }}</span>
+                        <h3 class="oud-origin__title">{{ item.title }}</h3>
+                        <p class="oud-origin__text">{{ item.text }}</p>
+                        {% if item.url %}<span class="oud-origin__more">{{ trans('blocks.oud.origins_more') }} <i class="sicon-arrow-left rtl:inline ltr:hidden"></i><i class="sicon-arrow-right ltr:inline rtl:hidden"></i></span>{% endif %}
+                    </div>
+                </{{ tag }}>
+            {% endfor %}
+        </div>
+    </div>
+</section>

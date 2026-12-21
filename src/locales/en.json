@@ -1,0 +1,70 @@
+{
+  "blocks": {
+    "header": {
+      "cart": "Cart"
+    },
+    "appBanner": {
+      "download_now": "download now"
+    },
+    "oud": {
+      "hero_eyebrow": "House of Rare Perfumery",
+      "hero_title": "The Art of Rare Oud",
+      "hero_subtitle": "Hand-selected agarwood, aged oud oils and numbered one-of-a-kind specimens, each documented from forest to flacon.",
+      "hero_cta": "Discover the collection",
+      "hero_cta_secondary": "Rare specimens",
+      "promise_title": "The House Promise",
+      "promise_1_title": "Verified authenticity",
+      "promise_1_text": "Every rare piece is documented with its origin, species and specimen number.",
+      "promise_2_title": "Curated by experts",
+      "promise_2_text": "Each oud is hand-selected and evaluated before it reaches our collection.",
+      "promise_3_title": "Luxury gifting",
+      "promise_3_text": "Signature packaging and a personal note for every gift order.",
+      "promise_4_title": "Insured delivery",
+      "promise_4_text": "Fast, tracked and insured shipping across Saudi Arabia and the GCC.",
+      "origins_title": "Origins of Rare Oud",
+      "origins_subtitle": "Every forest gives its oud a different voice. Explore where our pieces come from and what makes each one unique.",
+      "origins_more": "Explore",
+      "origin_1_region": "Cambodia",
+      "origin_1_title": "Sweet, fruity, refined",
+      "origin_1_text": "Cambodian oud is loved for its honeyed sweetness and smooth smoke: an elegant entry into rare agarwood.",
+      "origin_2_region": "India — Assam",
+      "origin_2_title": "Deep, earthy, powerful",
+      "origin_2_text": "Assam oud carries the classic animalic depth that connoisseurs seek, softening over hours into warm wood.",
+      "origin_3_region": "Indonesia",
+      "origin_3_title": "Warm, balanced, versatile",
+      "origin_3_text": "Indonesian oud offers a rounded, approachable profile, ideal for daily burning and generous gifting."
+    }
+  },
+  "pages": {
+    "cart": {
+      "cart_options": "Cart Options"
+    },
+    "products": {
+      "barcode": "Barcode",
+      "provenance_title": "Provenance & Authenticity",
+      "unique_piece": "One of a kind",
+      "sold_piece": "Sold",
+      "default_authenticity_note": "Each piece is documented and verified. Certificates are provided with your order."
+    },
+    "order": {
+      "can_edit_or_delete_your_review_within": "You can edit or delete your review within",
+      "edit_period_ended": "The period to edit the review has ended",
+      "delete_period_ended": "The period to delete the review has ended",
+      "days_since_added": "days since it was added",
+      "option_name": "Option name",
+      "option_content": "Content"
+    },
+    "thank_you": {
+      "view_invoice": "View invoice",
+      "contact_us": "Got a question? We are happy to hear from you",
+      "cashback": "Cashback",
+      "loyalty_points": "Loyalty points",
+      "gifts_title": "Gifts you cannot miss 🎉",
+      "order_received": "Thank you for shopping with us. We are working on your order."
+    }
+  },
+  "common": {
+    "bank_offer_sub_title_multiple": "Pay for your purchases via one of the following bank cards and get the specified discount",
+    "bank_offer_sub_title_single": "Pay for your purchases via :bank_name bank card and get discount"
+  }
+}

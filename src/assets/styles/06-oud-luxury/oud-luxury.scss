@@ -1,0 +1,253 @@
+/*
+ * OUD LUXURY LAYER
+ * A premium perfumery look on top of Raed: ivory surfaces, deep navy and
+ * obsidian structure, antique gold accents and editorial serif headings.
+ * Everything is scoped under `.oud-luxury` (set on <body>) so it can be
+ * switched off from the theme settings without touching Raed's own styles.
+ * All spacing uses logical properties so Arabic (RTL) and English (LTR)
+ * render the same way.
+ */
+
+:root {
+  --oud-navy: #0e1a2b;
+  --oud-obsidian: #0b0d12;
+  --oud-gold: #b08d57;
+  --oud-gold-light: #d4b98a;
+  --oud-ivory: #f7f3ec;
+  --oud-ivory-deep: #efe8dc;
+  --oud-line: rgba(176, 141, 87, 0.35);
+  --oud-text: #1c1d22;
+  --oud-muted: #6b6559;
+  --oud-display-ar: "Amiri", "Noto Naskh Arabic", serif;
+  --oud-display-en: "Cormorant Garamond", "Times New Roman", serif;
+}
+
+.oud-luxury {
+  background-color: var(--oud-ivory);
+  color: var(--oud-text);
+
+  /* ---------- Typography ---------- */
+  h1, h2, h3,
+  .s-block__title h2,
+  .s-slider-block__title h2 {
+    font-family: var(--oud-display-en);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--oud-obsidian);
+  }
+
+  /* Thin gold rule under section titles */
+  .s-block__title h2::after,
+  .s-slider-block__title h2::after {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 1px;
+    margin-block-start: 0.6rem;
+    background: var(--oud-gold);
+  }
+
+  a:hover {
+    color: var(--oud-gold);
+  }
+
+  /* ---------- Header ---------- */
+  .top-navbar {
+    background: var(--oud-obsidian) !important;
+    color: var(--oud-gold-light);
+    border-bottom: 1px solid var(--oud-line);
+
+    a, .topnav-link-item, i {
+      color: var(--oud-gold-light);
+    }
+  }
+
+  .main-nav-container {
+    background: var(--oud-navy) !important;
+    color: #fff;
+    border-bottom: 1px solid var(--oud-line);
+    box-shadow: none;
+
+    .menu-item, a, .header-btn__icon, i {
+      color: #f3eee5;
+    }
+
+    .menu-item:hover > a,
+    .menu-item.is-active > a {
+      color: var(--oud-gold-light);
+    }
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn--primary,
+  salla-button[color="primary"] button,
+  .s-button-primary {
+    background: var(--oud-navy) !important;
+    border-color: var(--oud-navy) !important;
+    color: #fff !important;
+    letter-spacing: 0.04em;
+    transition: background-color 0.3s ease, color 0.3s ease;
+
+    &:hover {
+      background: var(--oud-gold) !important;
+      border-color: var(--oud-gold) !important;
+      color: var(--oud-obsidian) !important;
+    }
+  }
+
+  .btn--outline-primary {
+    border-color: var(--oud-gold) !important;
+    color: var(--oud-navy) !important;
+  }
+
+  /* ---------- Product cards ---------- */
+  .s-product-card-entry {
+    background: #fff;
+    border: 1px solid var(--oud-ivory-deep);
+    border-radius: 4px;
+    transition: border-color 0.3s ease, transform 0.3s ease;
+
+    &:hover {
+      border-color: var(--oud-gold);
+      transform: translateY(-2px);
+    }
+  }
+
+  .s-product-card-shadow:hover {
+    box-shadow: 0 12px 30px rgba(14, 26, 43, 0.08);
+  }
+
+  .s-product-card-image {
+    background: var(--oud-ivory-deep);
+  }
+
+  .s-product-card-content-title a,
+  .s-product-card-content-title {
+    font-family: var(--oud-display-en);
+    font-size: 1.05rem;
+    color: var(--oud-obsidian);
+  }
+
+  .s-product-card-price,
+  .s-product-card-sale-price h4 {
+    color: var(--oud-navy);
+    font-weight: 600;
+  }
+
+  /* "Sold" badge on unique specimens that are gone */
+  .s-product-card-out-badge {
+    background: var(--oud-navy);
+    color: var(--oud-gold-light);
+    border: 1px solid var(--oud-gold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .s-product-card-promotion-title,
+  .s-product-card-quantity {
+    background: var(--oud-gold);
+    color: var(--oud-obsidian);
+  }
+
+  /* ---------- Single product page ---------- */
+  .main-content h1 {
+    font-size: 2rem;
+    line-height: 1.3;
+  }
+
+  .product__description {
+    color: var(--oud-muted);
+  }
+
+  /* ---------- Footer ---------- */
+  .store-footer {
+    background: var(--oud-obsidian) !important;
+    color: #d9d3c7;
+    border-top: 1px solid var(--oud-gold);
+
+    a, h3, p, i {
+      color: #d9d3c7;
+    }
+
+    h3 {
+      color: var(--oud-gold-light);
+    }
+
+    a:hover {
+      color: var(--oud-gold-light);
+    }
+  }
+}
+
+/* ---------- Arabic (RTL) typography ---------- */
+[dir="rtl"] .oud-luxury {
+  h1, h2, h3,
+  .s-block__title h2,
+  .s-slider-block__title h2,
+  .s-product-card-content-title,
+  .s-product-card-content-title a {
+    font-family: var(--oud-display-ar);
+    letter-spacing: 0;
+  }
+}
+
+/* ---------- Provenance & authenticity (product page) ---------- */
+.oud-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block-end: 1rem;
+}
+
+.oud-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--oud-gold);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  color: var(--oud-navy);
+  background: rgba(176, 141, 87, 0.08);
+
+  &--sold {
+    background: var(--oud-navy);
+    color: var(--oud-gold-light);
+  }
+}
+
+.oud-provenance {
+  margin-block: 1.25rem;
+  padding: 1.25rem 1.5rem;
+  background: #fff;
+  border: 1px solid var(--oud-line);
+  border-inline-start: 3px solid var(--oud-gold);
+  border-radius: 4px;
+
+  &__title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-block-end: 0.75rem;
+    font-size: 1.1rem;
+    color: var(--oud-navy);
+  }
+
+  &__note {
+    margin-block-start: 0.75rem;
+    font-size: 0.85rem;
+    color: var(--oud-muted);
+  }
+
+  /* Salla's native metadata component renders the provenance fields */
+  salla-metadata {
+    display: block;
+  }
+}
+
+/* The build converts logical borders to physical ones, so flip the gold edge for Arabic explicitly */
+[dir="rtl"] .oud-provenance {
+  border-left: 1px solid var(--oud-line);
+  border-right: 3px solid var(--oud-gold);
+}
